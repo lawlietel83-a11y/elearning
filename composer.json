@@ -1,5 +1,5 @@
 {
-    "$schema": "https://getcomposer.org/schema.json",
+    "$schema": "https://getcomposer.org",
     "name": "smkn2mojokerto/elearning-laravel13",
     "type": "project",
     "description": "Aplikasi E-Learning SMK Negeri 2 Kota Mojokerto berbasis Laravel 13",
@@ -8,11 +8,11 @@
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.0",
+        "laravel/pail": "^1.2.2",
         "laravel/tinker": "^3.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",
-        "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.21",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
@@ -49,9 +49,7 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": [
-                "laravel/pail"
-            ]
+            "dont-discover": []
         }
     },
     "config": {
