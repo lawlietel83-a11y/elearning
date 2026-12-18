@@ -3,6 +3,14 @@
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 ini_set('display_errors', '0');
 
+// Hapus file cache bootstrap bawaan jika terbawa dari GitHub agar tidak memuat PailServiceProvider
+foreach (['packages.php', 'services.php', 'config.php', 'routes-v7.php'] as $cacheFile) {
+    $cachedPath = dirname(__DIR__) . '/bootstrap/cache/' . $cacheFile;
+    if (file_exists($cachedPath)) {
+        @unlink($cachedPath);
+    }
+}
+
 /**
  * Vercel entry point for the community PHP runtime.
  * Laravel's writable storage is redirected to /tmp because deployment files are read-only.
