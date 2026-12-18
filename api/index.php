@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * Vercel entry point for the community PHP runtime.
+ * Laravel's writable storage is redirected to /tmp because deployment files are read-only.
+ */
+$storagePath = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'elearning-laravel-storage';
+putenv('LARAVEL_STORAGE_PATH=' . $storagePath);
+$_ENV['LARAVEL_STORAGE_PATH'] = $storagePath;
+$_SERVER['LARAVEL_STORAGE_PATH'] = $storagePath;
+
+foreach ([
+    $storagePath,
+    $storagePath . '/app/private',
+    $storagePath . '/app/public',
+    $storagePath . '/framework/cache/data',
+    $storagePath . '/framework/sessions',
+    $storagePath . '/framework/views',
+    $storagePath . '/logs',
+] as $directory) {
+    if (! is_dir($directory)) {
+        mkdir($directory, 0775, true);
+    }
+}
+
+require dirname(__DIR__) . '/public/index.php';
